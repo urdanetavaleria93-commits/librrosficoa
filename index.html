@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Página del Libro | Tienda de Libros Físicos y Digitales</title>
+  <meta name="description" content="Descubre nuestra selección de libros físicos y digitales. Literatura, ciencia, historia, filosofía y más. Envíos a todo el país. Compra segura y garantizada." />
+  <meta name="keywords" content="libros online, comprar libros, libros digitales, libros físicos, librería online, libros en español" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://paginadellibro.com/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a1209;
+      --cream: #f7f2e8;
+      --parchment: #efe9d8;
+      --gold: #c9973a;
+      --gold-light: #e8c06a;
+      --rust: #8b3a2a;
+      --forest: #2d4a35;
+      --forest-light: #3d6347;
+      --warm-gray: #7a7168;
+      --border: rgba(201,151,58,0.3);
+      --shadow: 0 8px 40px rgba(26,18,9,0.12);
+      --shadow-hover: 0 20px 60px rgba(26,18,9,0.2);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITY ─── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0.5rem 0 1rem;
+    }
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1rem 0 2rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--forest);
+      color: var(--cream);
+      padding: 0.85rem 2rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--forest-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,74,53,0.3); }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gold);
+      color: var(--cream);
+      padding: 0.85rem 2rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .btn-gold:hover { background: var(--gold-light); color: var(--ink); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,151,58,0.35); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--forest);
+      padding: 0.75rem 1.75rem;
+      border: 1.5px solid var(--forest);
+      cursor: pointer;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .btn-outline:hover { background: var(--forest); color: var(--cream); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(247,242,232,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cart {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 0.5rem 1.2rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .nav-cart:hover { background: var(--forest); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { display: block; width: 25px; height: 2px; background: var(--ink); transition: all 0.3s; }
+
+    /* ─── HERO ─── */
+    #inicio {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 70px;
+      background: var(--ink);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(45,74,53,0.9) 0%, rgba(26,18,9,0.95) 60%, rgba(139,58,42,0.7) 100%);
+      z-index: 1;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,151,58,0.06) 39px, rgba(201,151,58,0.06) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(201,151,58,0.06) 39px, rgba(201,151,58,0.06) 40px);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-text .section-label { color: var(--gold-light); }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--cream);
+      margin: 1rem 0;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+    .hero-sub {
+      color: rgba(247,242,232,0.75);
+      font-size: 1.15rem;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+    .hero-badges {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(247,242,232,0.8);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .badge svg { color: var(--gold); }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-books {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      transform: perspective(800px) rotateY(-8deg);
+      animation: floatBooks 6s ease-in-out infinite;
+    }
+    @keyframes floatBooks {
+      0%, 100% { transform: perspective(800px) rotateY(-8deg) translateY(0); }
+      50% { transform: perspective(800px) rotateY(-8deg) translateY(-12px); }
+    }
+    .hero-book-card {
+      background: var(--parchment);
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 6px 8px 20px rgba(0,0,0,0.4);
+      aspect-ratio: 2/3;
+      position: relative;
+    }
+    .hero-book-card img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-book-card:nth-child(2) { transform: translateY(-20px); }
+    .hero-book-card:nth-child(3) { transform: translateY(-10px); }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201,151,58,0.3);
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: block;
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: rgba(247,242,232,0.6);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── FEATURES BAR ─── */
+    .features-bar {
+      background: var(--forest);
+      padding: 1.2rem 2rem;
+    }
+    .features-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(247,242,232,0.9);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .feature-item svg { color: var(--gold-light); flex-shrink: 0; }
+
+    /* ─── CATALOGO ─── */
+    #catalogo { padding: 5rem 0; background: var(--cream); }
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-tab {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--warm-gray);
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .book-card {
+      background: white;
+      transition: all 0.35s ease;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 2px 12px rgba(26,18,9,0.08);
+    }
+    .book-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+    .book-cover {
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      position: relative;
+    }
+    .book-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .book-card:hover .book-cover img { transform: scale(1.05); }
+    .book-type-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-digital { background: var(--forest); color: var(--cream); }
+    .badge-fisico { background: var(--rust); color: var(--cream); }
+    .badge-ambos { background: var(--gold); color: var(--ink); }
+    .book-info { padding: 1.25rem; }
+    .book-genre {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0.25rem 0 0.15rem;
+      line-height: 1.3;
+    }
+    .book-author {
+      font-size: 0.88rem;
+      color: var(--warm-gray);
+      margin-bottom: 0.75rem;
+    }
+    .book-desc {
+      font-size: 0.88rem;
+      color: var(--warm-gray);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .book-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--parchment);
+    }
+    .book-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .book-price-old {
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      text-decoration: line-through;
+    }
+    .add-cart-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .add-cart-btn:hover { background: var(--forest); }
+
+    /* ─── LIBRO INDIVIDUAL (MODAL) ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26,18,9,0.85);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--cream);
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(30px);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.active .modal { transform: translateY(0); }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      font-size: 1.1rem;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: var(--rust); }
+    .modal-content {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 0;
+    }
+    .modal-cover {
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      position: relative;
+    }
+    .modal-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-details { padding: 2.5rem 2rem; }
+    .modal-genre {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0.5rem 0 0.25rem;
+      line-height: 1.2;
+    }
+    .modal-author {
+      color: var(--warm-gray);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .modal-desc {
+      font-size: 1rem;
+      color: #4a4136;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+    }
+    .modal-author-info {
+      background: var(--parchment);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--forest);
+    }
+    .modal-author-info h4 {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+    .modal-author-info p { font-size: 0.92rem; color: #4a4136; }
+    .modal-pricing {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .modal-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .modal-format-info {
+      font-size: 0.82rem;
+      color: var(--warm-gray);
+      line-height: 1.4;
+    }
+    .modal-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ─── DESTACADOS ─── */
+    #destacados {
+      padding: 5rem 0;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+    #destacados::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(201,151,58,0.12), transparent);
+      pointer-events: none;
+    }
+    #destacados .section-title { color: var(--cream); }
+    #destacados .section-label { color: var(--gold); }
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .featured-main {
+      background: linear-gradient(135deg, var(--forest) 0%, #1a2f20 100%);
+      padding: 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .featured-main-cover {
+      width: 140px;
+      flex-shrink: 0;
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      box-shadow: 8px 8px 24px rgba(0,0,0,0.4);
+    }
+    .featured-main-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .featured-main-info .section-label { color: var(--gold-light); }
+    .featured-main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin: 0.5rem 0 0.25rem;
+    }
+    .featured-main-author { color: rgba(247,242,232,0.65); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .featured-main-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .featured-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .featured-side-card {
+      background: rgba(247,242,232,0.06);
+      border: 1px solid rgba(201,151,58,0.2);
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .featured-side-card:hover { background: rgba(247,242,232,0.1); border-color: var(--gold); }
+    .featured-side-cover {
+      width: 60px;
+      flex-shrink: 0;
+      aspect-ratio: 2/3;
+      overflow: hidden;
+    }
+    .featured-side-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .featured-side-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+    .featured-side-author { font-size: 0.82rem; color: rgba(247,242,232,0.55); margin-bottom: 0.4rem; }
+    .featured-side-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ─── NOSOTROS ─── */
+    #nosotros { padding: 5rem 0; background: var(--parchment); }
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .nosotros-visual {
+      position: relative;
+    }
+    .nosotros-img-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+    .nosotros-quote {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      background: var(--forest);
+      color: var(--cream);
+      padding: 1.5rem;
+      max-width: 260px;
+      box-shadow: var(--shadow);
+    }
+    .nosotros-quote blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .nosotros-quote cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+    }
+    .nosotros-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .value-card {
+      background: white;
+      padding: 1.25rem;
+      border-top: 3px solid var(--gold);
+    }
+    .value-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .value-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+    .value-text { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.55; }
+
+    /* ─── TESTIMONIOS ─── */
+    #testimonios { padding: 4rem 0; background: var(--cream); }
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .testimonio-card {
+      background: white;
+      padding: 1.75rem;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(26,18,9,0.06);
+    }
+    .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .testimonio-text {
+      font-style: italic;
+      font-size: 1rem;
+      color: #4a4136;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+    .testimonio-author {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .testimonio-role { font-size: 0.78rem; color: var(--warm-gray); }
+
+    /* ─── CONTACTO ─── */
+    #contacto { padding: 5rem 0; background: var(--cream); }
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--forest);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-info-item h4 { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+    .contact-info-item p { font-size: 0.95rem; color: var(--ink); }
+    .contacto-form { background: white; padding: 2.5rem; box-shadow: var(--shadow); }
+    .contacto-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin-bottom: 0.4rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--parchment);
+      background: var(--cream);
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--gold); }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ─── LEGALES ─── */
+    #legales { padding: 5rem 0; background: var(--parchment); }
+    .legales-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .legal-card {
+      background: white;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(26,18,9,0.06);
+    }
+    .legal-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .legal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .legal-text { font-size: 0.9rem; color: var(--warm-gray); line-height: 1.65; }
+    .legal-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--forest);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--forest);
+      transition: color 0.2s;
+    }
+    .legal-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(247,242,232,0.7);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .logo { color: var(--cream); margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.9rem; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a {
+      color: rgba(247,242,232,0.65);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-newsletter p { font-size: 0.9rem; margin-bottom: 1rem; line-height: 1.5; }
+    .newsletter-form { display: flex; }
+    .newsletter-input {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      background: rgba(247,242,232,0.08);
+      border: 1px solid rgba(201,151,58,0.3);
+      color: var(--cream);
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: rgba(247,242,232,0.3); }
+    .newsletter-submit {
+      padding: 0 1rem;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .newsletter-submit:hover { background: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(201,151,58,0.15);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+      gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.85rem; }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a {
+      color: rgba(247,242,232,0.5);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: var(--gold); }
+
+    /* ─── BACK TO TOP ─── */
+    #backToTop {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 900;
+    }
+    #backToTop.visible { opacity: 1; pointer-events: all; }
+    #backToTop:hover { background: var(--gold-light); transform: translateY(-3px); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .featured-side { flex-direction: row; }
+      .featured-side-card { flex: 1; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cart { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-books { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .nosotros-grid, .contacto-grid { grid-template-columns: 1fr; }
+      .nosotros-quote { position: static; transform: none; max-width: 100%; margin-top: 1rem; }
+      .testimonios-grid { grid-template-columns: 1fr; }
+      .legales-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .modal-content { grid-template-columns: 1fr; }
+      .modal-cover { aspect-ratio: 16/9; max-height: 200px; }
+      .features-inner { justify-content: center; gap: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nosotros-values { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .featured-side { flex-direction: column; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* notification */
+    .notification {
+      position: fixed;
+      bottom: 5rem;
+      right: 2rem;
+      background: var(--forest);
+      color: var(--cream);
+      padding: 1rem 1.5rem;
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transform: translateX(200%);
+      transition: transform 0.3s ease;
+      box-shadow: var(--shadow);
+      max-width: 320px;
+    }
+    .notification.show { transform: translateX(0); }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav role="navigation" aria-label="Menú principal">
+  <div class="nav-inner">
+    <a href="#inicio" class="logo" aria-label="Página del Libro - Inicio">
+      📖 Página del <span>Libro</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#destacados">Destacados</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#catalogo" class="nav-cart" aria-label="Ver carrito de compras">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Ver Tienda
+    </a>
+    <button class="hamburger" aria-label="Abrir menú móvil" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div id="mobileMenu" style="display:none;position:fixed;top:70px;left:0;right:0;background:var(--cream);z-index:999;padding:2rem;border-bottom:2px solid var(--border);box-shadow:var(--shadow);">
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:1.5rem;">
+    <li><a href="#inicio" style="color:var(--ink);text-decoration:none;font-size:1.1rem;font-weight:500;" onclick="toggleMobileMenu()">Inicio</a></li>
+    <li><a href="#catalogo" style="color:var(--ink);text-decoration:none;font-size:1.1rem;font-weight:500;" onclick="toggleMobileMenu()">Catálogo</a></li>
+    <li><a href="#destacados" style="color:var(--ink);text-decoration:none;font-size:1.1rem;font-weight:500;" onclick="toggleMobileMenu()">Destacados</a></li>
+    <li><a href="#nosotros" style="color:var(--ink);text-decoration:none;font-size:1.1rem;font-weight:500;" onclick="toggleMobileMenu()">Nosotros</a></li>
+    <li><a href="#contacto" style="color:var(--ink);text-decoration:none;font-size:1.1rem;font-weight:500;" onclick="toggleMobileMenu()">Contacto</a></li>
+  </ul>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="inicio" aria-labelledby="hero-heading">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="section-label">Librería Online — Desde 2018</p>
+      <h1 class="hero-title" id="hero-heading">
+        Tu próxima gran<br><em>historia</em> te espera
+      </h1>
+      <p class="hero-sub">Descubre miles de libros físicos y digitales en Literatura, Ciencia, Historia, Filosofía y más. Envíos a todo el país y descargas instantáneas.</p>
+      <div class="hero-badges">
+        <span class="badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Libros físicos y digitales
+        </span>
+        <span class="badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Pagos 100% seguros
+        </span>
+        <span class="badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Más de 8,000 títulos
+        </span>
+      </div>
+      <div class="hero-cta">
+        <a href="#catalogo" class="btn-gold">Explorar Catálogo →</a>
+        <a href="#nosotros" class="btn-outline" style="color:rgba(247,242,232,0.85);border-color:rgba(247,242,232,0.35);">Conocer más</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">8,200+</span>
+          <span class="hero-stat-label">Títulos disponibles</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">42K</span>
+          <span class="hero-stat-label">Lectores activos</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">4.9★</span>
+          <span class="hero-stat-label">Valoración media</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-books" aria-hidden="true">
+      <div class="hero-book-card">
+        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=450&fit=crop" alt="Libro de colección" loading="lazy" />
+      </div>
+      <div class="hero-book-card">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=300&h=450&fit=crop" alt="Libros seleccionados" loading="lazy" />
+      </div>
+      <div class="hero-book-card">
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=450&fit=crop" alt="Selección literaria" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES BAR ═══ -->
+<div class="features-bar" role="complementary" aria-label="Beneficios de compra">
+  <div class="features-inner">
+    <div class="feature-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      Envío gratis desde $50.000
+    </div>
+    <div class="feature-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Pago 100% seguro y cifrado
+    </div>
+    <div class="feature-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      Devoluciones en 30 días
+    </div>
+    <div class="feature-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Soporte vía chat y correo
+    </div>
+    <div class="feature-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Libros digitales: descarga inmediata
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CATÁLOGO ═══ -->
+<section id="catalogo" aria-labelledby="catalogo-heading">
+  <div class="container">
+    <div class="catalog-header">
+      <div>
+        <p class="section-label">Nuestro Catálogo</p>
+        <h2 class="section-title" id="catalogo-heading">Libros para cada lector</h2>
+        <div class="divider"></div>
+        <p style="color:var(--warm-gray);max-width:480px;font-size:1rem;">
+          Ofrecemos libros en formato <strong>físico</strong> (entrega a domicilio) y <strong>digital</strong> (descarga inmediata en PDF o ePub). Cada ficha indica claramente el formato disponible.
+        </p>
+      </div>
+      <div class="filter-tabs" role="group" aria-label="Filtrar por categoría">
+        <button class="filter-tab active" onclick="filterBooks('todos', this)">Todos</button>
+        <button class="filter-tab" onclick="filterBooks('literatura', this)">Literatura</button>
+        <button class="filter-tab" onclick="filterBooks('ciencia', this)">Ciencia</button>
+        <button class="filter-tab" onclick="filterBooks('historia', this)">Historia</button>
+        <button class="filter-tab" onclick="filterBooks('filosofia', this)">Filosofía</button>
+      </div>
+    </div>
+    <div class="books-grid" id="booksGrid">
+      <!-- Generados por JS -->
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="#catalogo" class="btn-outline" onclick="loadMoreBooks()">Cargar más libros</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DESTACADOS ═══ -->
+<section id="destacados" aria-labelledby="destacados-heading">
+  <div class="container">
+    <p class="section-label">Selección Editorial</p>
+    <h2 class="section-title" id="destacados-heading">Libros más recomendados</h2>
+    <div class="divider" style="background:linear-gradient(90deg,var(--gold),transparent);"></div>
+    <div class="featured-grid animate-on-scroll">
+      <div class="featured-main">
+        <div class="featured-main-cover">
+          <img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=280&h=420&fit=crop" alt="Portada El nombre del viento" loading="lazy" />
+        </div>
+        <div class="featured-main-info">
+          <p class="section-label">★ Elección del Editor</p>
+          <h3 class="featured-main-title">El nombre del viento</h3>
+          <p class="featured-main-author">Patrick Rothfuss</p>
+          <p style="color:rgba(247,242,232,0.65);font-size:0.92rem;line-height:1.6;margin-bottom:1rem;">
+            La historia de Kvothe, el estudiante de magia más brillante de su generación. Una obra maestra de la fantasía épica contemporánea.
+          </p>
+          <p class="featured-main-price">$42.000</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button class="btn-gold" onclick="openModal(0)" aria-label="Ver detalles de El nombre del viento">Ver detalles</button>
+            <button class="btn-outline" style="color:rgba(247,242,232,0.75);border-color:rgba(201,151,58,0.4);" onclick="addToCart('El nombre del viento')">Añadir al carrito</button>
+          </div>
+        </div>
+      </div>
+      <div class="featured-side">
+        <div class="featured-side-card" onclick="openModal(1)" role="button" tabindex="0" aria-label="Ver detalles de Sapiens">
+          <div class="featured-side-cover">
+            <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?w=120&h=180&fit=crop" alt="Portada Sapiens" loading="lazy" />
+          </div>
+          <div>
+            <h3 class="featured-side-title">Sapiens</h3>
+            <p class="featured-side-author">Yuval Noah Harari</p>
+            <p class="featured-side-price">$38.000</p>
+          </div>
+        </div>
+        <div class="featured-side-card" onclick="openModal(2)" role="button" tabindex="0" aria-label="Ver detalles de Cosmos">
+          <div class="featured-side-cover">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=120&h=180&fit=crop" alt="Portada Cosmos" loading="lazy" />
+          </div>
+          <div>
+            <h3 class="featured-side-title">Cosmos</h3>
+            <p class="featured-side-author">Carl Sagan</p>
+            <p class="featured-side-price">$35.000</p>
+          </div>
+        </div>
+        <div class="featured-side-card" onclick="openModal(3)" role="button" tabindex="0" aria-label="Ver detalles de 1984">
+          <div class="featured-side-cover">
+            <img src="https://images.unsplash.com/photo-1495640388908-05fa85288e61?w=120&h=180&fit=crop" alt="Portada 1984" loading="lazy" />
+          </div>
+          <div>
+            <h3 class="featured-side-title">1984</h3>
+            <p class="featured-side-author">George Orwell</p>
+            <p class="featured-side-price">$28.000</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NOSOTROS ═══ -->
+<section id="nosotros" aria-labelledby="nosotros-heading">
+  <div class="container">
+    <div class="nosotros-grid">
+      <div class="nosotros-visual animate-on-scroll">
+        <img class="nosotros-img-main" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&h=450&fit=crop" alt="Librería con estantes llenos de libros" loading="lazy" />
+        <div class="nosotros-quote">
+          <blockquote>"Un lector vive mil vidas antes de morir. Quien nunca lee, solo vive una."</blockquote>
+          <cite>— George R.R. Martin</cite>
+        </div>
+      </div>
+      <div class="nosotros-text animate-on-scroll">
+        <p class="section-label">Nuestra Historia</p>
+        <h2 class="section-title" id="nosotros-heading">Somos una librería nacida del amor por los libros</h2>
+        <div class="divider"></div>
+        <p style="margin-bottom:1rem;">
+          <strong>Página del Libro</strong> nació en 2018 con una misión simple: acercar el conocimiento a más personas. Somos una librería 100% online especializada en libros de calidad, tanto en formato físico como digital.
+        </p>
+        <p style="margin-bottom:1rem;color:var(--warm-gray);">
+          Trabajamos directamente con editoriales y distribuidoras para garantizarte los mejores precios sin sacrificar la calidad. Nuestro catálogo abarca Literatura, Ciencia, Historia, Filosofía, Educación y muchos géneros más.
+        </p>
+        <p style="color:var(--warm-gray);">
+          Todos los libros físicos incluyen garantía de calidad editorial y son enviados con embalaje cuidado. Los libros digitales se entregan en formatos PDF y/o ePub compatibles con todos los lectores.
+        </p>
+        <div class="nosotros-values">
+          <div class="value-card">
+            <div class="value-icon">📚</div>
+            <h3 class="value-title">Calidad garantizada</h3>
+            <p class="value-text">Solo libros de editoriales reconocidas y verificadas.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🔒</div>
+            <h3 class="value-title">Compra segura</h3>
+            <p class="value-text">Pagos cifrados con protección al comprador.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🌍</div>
+            <h3 class="value-title">Cobertura nacional</h3>
+            <p class="value-text">Envíos a todo el país en 3 a 7 días hábiles.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">💬</div>
+            <h3 class="value-title">Soporte humano</h3>
+            <p class="value-text">Atención real por correo y chat, sin bots.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIOS ═══ -->
+<section id="testimonios" aria-labelledby="testimonios-heading">
+  <div class="container">
+    <div style="text-align:center;">
+      <p class="section-label">Reseñas verificadas</p>
+      <h2 class="section-title" id="testimonios-heading">Lo que dicen nuestros lectores</h2>
+      <div class="divider" style="margin:0.5rem auto 0;"></div>
+    </div>
+    <div class="testimonios-grid">
+      <article class="testimonio-card animate-on-scroll">
+        <div class="stars" aria-label="5 estrellas">★★★★★</div>
+        <p class="testimonio-text">"Recibí mi pedido en perfectas condiciones y antes de lo esperado. El empaque fue excelente. Ya hice mi segunda compra."</p>
+        <p class="testimonio-author">María Camila R.</p>
+        <p class="testimonio-role">Bogotá — Compra verificada</p>
+      </article>
+      <article class="testimonio-card animate-on-scroll">
+        <div class="stars" aria-label="5 estrellas">★★★★★</div>
+        <p class="testimonio-text">"Los libros digitales se descargan al instante. Compré tres y en minutos los tenía en mi Kindle. Muy recomendada esta tienda."</p>
+        <p class="testimonio-author">Andrés Felipe M.</p>
+        <p class="testimonio-role">Medellín — Compra verificada</p>
+      </article>
+      <article class="testimonio-card animate-on-scroll">
+        <div class="stars" aria-label="4 estrellas">★★★★★</div>
+        <p class="testimonio-text">"Excelente variedad de títulos y precios justos. El servicio al cliente me ayudó a resolver una duda de forma muy amable."</p>
+        <p class="testimonio-author">Laura Sofía V.</p>
+        <p class="testimonio-role">Cali — Compra verificada</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACTO ═══ -->
+<section id="contacto" aria-labelledby="contacto-heading">
+  <div class="container">
+    <div class="contacto-grid">
+      <div class="animate-on-scroll">
+        <p class="section-label">Estamos para ayudarte</p>
+        <h2 class="section-title" id="contacto-heading">Contáctanos</h2>
+        <div class="divider"></div>
+        <p style="color:var(--warm-gray);margin-bottom:1.5rem;">
+          Resolvemos tus dudas sobre pedidos, formatos, devoluciones o cualquier otra consulta. Nuestro equipo responde en menos de 24 horas hábiles.
+        </p>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <h3>Correo de soporte</h3>
+              <p>soporte@paginadellibro.com</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3>Chat en línea</h3>
+              <p>Lunes a viernes, 8am – 6pm</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3>Tiempo de respuesta</h3>
+              <p>Máximo 24 horas hábiles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="animate-on-scroll">
+        <div class="contacto-form">
+          <h3>Envíanos un mensaje</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="given-name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tu@correo.com" autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="asunto">Asunto</label>
+            <select id="asunto" name="asunto">
+              <option value="">Selecciona un tema</option>
+              <option>Consulta sobre un pedido</option>
+              <option>Libro digital — problema de descarga</option>
+              <option>Devolución o reembolso</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Escribe tu consulta aquí..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitForm(event)">
+            Enviar mensaje →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LEGALES ═══ -->
+<section id="legales" aria-labelledby="legales-heading">
+  <div class="container">
+    <p class="section-label">Información legal</p>
+    <h2 class="section-title" id="legales-heading">Políticas y condiciones</h2>
+    <div class="divider"></div>
+    <div class="legales-grid">
+      <article class="legal-card animate-on-scroll">
+        <div class="legal-icon" aria-hidden="true">🔏</div>
+        <h3 class="legal-title">Política de Privacidad</h3>
+        <p class="legal-text">
+          Recopilamos únicamente los datos necesarios para procesar tu pedido (nombre, correo, dirección). Nunca vendemos ni compartimos tu información con terceros. Tus datos están protegidos bajo la Ley 1581 de 2012 (Habeas Data, Colombia) y el RGPD. Puedes solicitar la eliminación de tus datos en cualquier momento.
+        </p>
+        <a href="#legales" class="legal-link" aria-label="Leer política de privacidad completa">Leer política completa →</a>
+      </article>
+      <article class="legal-card animate-on-scroll">
+        <div class="legal-icon" aria-hidden="true">📋</div>
+        <h3 class="legal-title">Términos y Condiciones</h3>
+        <p class="legal-text">
+          Al realizar una compra aceptas nuestros términos de uso. Los precios están expresados en pesos colombianos (COP) e incluyen IVA. Los libros digitales son de uso personal y no pueden ser redistribuidos. Los libros físicos se despachan en 1-3 días hábiles tras confirmar el pago.
+        </p>
+        <a href="#legales" class="legal-link" aria-label="Leer términos y condiciones completos">Leer términos completos →</a>
+      </article>
+      <article class="legal-card animate-on-scroll">
+        <div class="legal-icon" aria-hidden="true">↩️</div>
+        <h3 class="legal-title">Política de Reembolso</h3>
+        <p class="legal-text">
+          Si tu libro físico llega dañado o no es el que pediste, te enviamos uno nuevo sin costo adicional. Para libros digitales, realizamos reembolso completo si hay un error técnico en el archivo. Las solicitudes deben hacerse dentro de los 30 días siguientes a la compra.
+        </p>
+        <a href="#legales" class="legal-link" aria-label="Leer política de reembolso completa">Leer política completa →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo" aria-label="Página del Libro">📖 Página del <span>Libro</span></a>
+        <p>Tu librería online de confianza. Libros físicos y digitales con entrega a todo el país y calidad garantizada desde 2018.</p>
+        <p style="margin-top:1rem;font-size:0.82rem;color:rgba(247,242,232,0.4);">
+          NIT: 901.234.567-8 · Registro Mercantil vigente
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <ul class="footer-links">
+          <li><a href="#catalogo">Todo el catálogo</a></li>
+          <li><a href="#destacados">Libros destacados</a></li>
+          <li><a href="#catalogo">Novedades</a></li>
+          <li><a href="#catalogo">Libros digitales</a></li>
+          <li><a href="#catalogo">Libros físicos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Información</h4>
+        <ul class="footer-links">
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#contacto">Contacto y soporte</a></li>
+          <li><a href="#legales">Política de privacidad</a></li>
+          <li><a href="#legales">Términos y condiciones</a></li>
+          <li><a href="#legales">Política de reembolso</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Recibe novedades, ofertas exclusivas y recomendaciones directamente en tu correo.</p>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="tu@correo.com" aria-label="Correo para newsletter" />
+          <button class="newsletter-submit" onclick="subscribeNewsletter()" aria-label="Suscribirse al newsletter">→</button>
+        </div>
+        <p style="font-size:0.78rem;margin-top:0.75rem;color:rgba(247,242,232,0.35);">Sin spam. Cancela cuando quieras.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="footerYear"></span> Página del Libro. Todos los derechos reservados.</p>
+      <nav class="footer-legal" aria-label="Links legales footer">
+        <a href="#legales">Privacidad</a>
+        <a href="#legales">Términos</a>
+        <a href="#legales">Reembolsos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ BACK TO TOP ═══ -->
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Volver al inicio">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- ═══ NOTIFICATION ═══ -->
+<div class="notification" id="notification" role="alert" aria-live="polite">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="notifMsg">Añadido al carrito</span>
+</div>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModalOnOverlay(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()" aria-label="Cerrar ventana">✕</button>
+    <div class="modal-content" id="modalInner"></div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───
+const booksData = [
+  {
+    title: "El nombre del viento",
+    author: "Patrick Rothfuss",
+    genre: "Fantasía",
+    cat: "literatura",
+    price: "$42.000",
+    priceOld: "$55.000",
+    format: "fisico",
+    formatLabel: "Físico + Digital",
+    img: "https://images.unsplash.com/photo-1587560699334-cc4ff634909a?w=400&h=600&fit=crop",
+    desc: "La historia de Kvothe, estudiante de magia más brillante de su generación, narrada en primera persona.",
+    descFull: "Kvothe, el estudiante de magia más brillante de su generación, narra por primera vez la historia de su extraordinaria vida. Desde sus humildes comienzos como hijo de una troupe de artistas itinerantes, pasando por los años difíciles viviendo en la calle, hasta su ingreso en la Universidad, donde aprende a dar nombre al viento. Esta épica de fantasía ha conquistado a millones de lectores en todo el mundo.",
+    authorBio: "Patrick Rothfuss es un escritor estadounidense de fantasía épica. Nacido en Wisconsin en 1973, su debut con 'El nombre del viento' (2007) lo catapultó a la fama internacional."
+  },
+  {
+    title: "Sapiens",
+    author: "Yuval Noah Harari",
+    genre: "Historia",
+    cat: "historia",
+    price: "$38.000",
+    priceOld: null,
+    format: "ambos",
+    formatLabel: "Físico + Digital",
+    img: "https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=600&fit=crop",
+    desc: "Breve historia de la humanidad desde los primeros homínidos hasta la era tecnológica moderna.",
+    descFull: "De los mamíferos insignificantes que éramos hace 70,000 años a los amos del mundo. ¿Cómo lo conseguimos? Harari explora cómo la biología, la cultura y la historia moldearon al ser humano y nos pregunta hacia dónde nos dirigimos. Una obra que cambia la manera en que nos vemos a nosotros mismos.",
+    authorBio: "Yuval Noah Harari es historiador y profesor en la Universidad Hebrea de Jerusalén. Sus libros han sido traducidos a más de 60 idiomas."
+  },
+  {
+    title: "Cosmos",
+    author: "Carl Sagan",
+    genre: "Ciencia",
+    cat: "ciencia",
+    price: "$35.000",
+    priceOld: "$44.000",
+    format: "digital",
+    formatLabel: "Solo Digital (ePub + PDF)",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=600&fit=crop",
+    desc: "Un viaje majestuoso por el universo, desde el Big Bang hasta la búsqueda de vida extraterrestre.",
+    descFull: "Cosmos es una celebración de la ciencia y del espíritu humano. Carl Sagan nos lleva en un viaje de descubrimiento por el universo, explorando la historia de la astronomía, la evolución de la vida y la búsqueda de civilizaciones extraterrestres. Un clásico atemporal que inspira asombro y curiosidad.",
+    authorBio: "Carl Sagan (1934–1996) fue astrónomo, astrofísico y divulgador científico estadounidense. Recibió el Premio Pulitzer por su novela 'El dragón del Edén'."
+  },
+  {
+    title: "1984",
+    author: "George Orwell",
+    genre: "Distopía",
+    cat: "literatura",
+    price: "$28.000",
+    priceOld: null,
+    format: "ambos",
+    formatLabel: "Físico + Digital",
+    img: "https://images.unsplash.com/photo-1495640388908-05fa85288e61?w=400&h=600&fit=crop",
+    desc: "Novela distópica que imagina un régimen totalitario donde el pensamiento libre está prohibido.",
+    descFull: "Winston Smith vive en Oceanía, un estado totalitario dominado por el omnipresente Gran Hermano. En este mundo donde el pensamiento libre es un crimen, Winston comienza un diario clandestino y se enamora de Julia. Una de las obras más influyentes del siglo XX, vigente como nunca.",
+    authorBio: "George Orwell (1903–1950), pseudónimo de Eric Arthur Blair, fue escritor y periodista británico. Autor también de 'Rebelión en la granja'."
+  },
+  {
+    title: "El principito",
+    author: "Antoine de Saint-Exupéry",
+    genre: "Literatura",
+    cat: "literatura",
+    price: "$22.000",
+    priceOld: null,
+    format: "ambos",
+    formatLabel: "Físico + Digital",
+    img: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop",
+    desc: "Un cuento filosófico sobre la infancia, la amistad y lo que realmente importa en la vida.",
+    descFull: "Un piloto que aterriza en el Sáhara conoce a un misterioso niño llegado de un asteroide lejano. A través de sus conversaciones, se exploran temas profundos con una sencillez poética: la amistad verdadera, la soledad, el amor y la pérdida de la inocencia en la adultez.",
+    authorBio: "Antoine de Saint-Exupéry (1900–1944) fue aviador y escritor francés. Desapareció durante una misión de reconocimiento en 1944."
+  },
+  {
+    title: "Breve historia del tiempo",
+    author: "Stephen Hawking",
+    genre: "Física",
+    cat: "ciencia",
+    price: "$33.000",
+    priceOld: "$42.000",
+    format: "digital",
+    formatLabel: "Solo Digital (PDF)",
+    img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&h=600&fit=crop",
+    desc: "Explicación accesible de los grandes misterios del universo: el tiempo, el espacio y los agujeros negros.",
+    descFull: "Hawking explica para el público general conceptos que definen nuestra comprensión del cosmos: el Big Bang, los agujeros negros, la naturaleza del tiempo y la posibilidad de una teoría unificada del universo. Escrito con claridad y humor, es un hito de la divulgación científica.",
+    authorBio: "Stephen Hawking (1942–2018) fue físico teórico y cosmólogo británico, considerado uno de los científicos más brillantes de su generación."
+  },
+  {
+    title: "La República",
+    author: "Platón",
+    genre: "Filosofía",
+    cat: "filosofia",
+    price: "$25.000",
+    priceOld: null,
+    format: "ambos",
+    formatLabel: "Físico + Digital",
+    img: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=600&fit=crop",
+    desc: "Diálogo fundamental de la filosofía occidental sobre la justicia, la virtud y el Estado ideal.",
+    descFull: "En este diálogo fundacional, Sócrates y sus interlocutores debaten sobre la naturaleza de la justicia, el alma humana y la organización del Estado ideal. La República es la base de la filosofía política occidental y sigue siendo una obra viva y provocadora.",
+    authorBio: "Platón (427–347 a.C.) fue filósofo griego, discípulo de Sócrates y maestro de Aristóteles. Fundó la Academia de Atenas."
+  },
+  {
+    title: "Cien años de soledad",
+    author: "Gabriel García Márquez",
+    genre: "Realismo Mágico",
+    cat: "literatura",
+    price: "$36.000",
+    priceOld: null,
+    format: "fisico",
+    formatLabel: "Solo Físico",
+    img: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&h=600&fit=crop",
+    desc: "La épica saga de la familia Buendía en el mítico pueblo de Macondo. Premio Nobel de Literatura.",
+    descFull: "A lo largo de siete generaciones, la familia Buendía vive y muere en Macondo, un pueblo imaginario construido por ellos mismos. Amor, guerra, magia y tragedia se entrelazan en esta obra cumbre del realismo mágico latinoamericano, ganadora del Premio Nobel de Literatura en 1982.",
+    authorBio: "Gabriel García Márquez (1927–2014) fue escritor y periodista colombiano, considerado uno de los más grandes novelistas del siglo XX. Premio Nobel de Literatura 1982."
+  }
+];
+
+let allBooks = [...booksData];
+let currentFilter = 'todos';
+
+// ─── RENDER BOOKS ───
+function renderBooks(books) {
+  const grid = document.getElementById('booksGrid');
+  grid.innerHTML = books.map((b, i) => `
+    <article class="book-card animate-on-scroll" style="animation-delay:${i * 0.05}s" onclick="openModal(${booksData.indexOf(b)})" role="button" tabindex="0" aria-label="Ver detalles de ${b.title}">
+      <div class="book-cover">
+        <img src="${b.img}" alt="Portada del libro ${b.title}" loading="lazy" />
+        <span class="book-type-badge badge-${b.format}">${b.format === 'digital' ? 'Digital' : b.format === 'fisico' ? 'Físico' : 'Físico + Digital'}</span>
+      </div>
+      <div class="book-info">
+        <p class="book-genre">${b.genre}</p>
+        <h3 class="book-title">${b.title}</h3>
+        <p class="book-author">${b.author}</p>
+        <p class="book-desc">${b.desc}</p>
+        <div class="book-footer">
+          <div>
+            ${b.priceOld ? `<p class="book-price-old">${b.priceOld}</p>` : ''}
+            <p class="book-price">${b.price}</p>
+          </div>
+          <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart('${b.title}')" aria-label="Añadir ${b.title} al carrito">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+  initScrollObserver();
+}
+
+function filterBooks(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'todos' ? booksData : booksData.filter(b => b.cat === cat);
+  renderBooks(filtered);
+}
+
+function loadMoreBooks() {
+  showNotification('No hay más libros para mostrar en esta categoría');
+  return false;
+}
+
+// ─── MODAL ───
+function openModal(idx) {
+  const b = booksData[idx];
+  if (!b) return;
+  document.getElementById('modalInner').innerHTML = `
+    <div class="modal-cover">
+      <img src="${b.img}" alt="Portada de ${b.title}" />
+    </div>
+    <div class="modal-details">
+      <p class="modal-genre">${b.genre}</p>
+      <h2 class="modal-title" id="modalTitle">${b.title}</h2>
+      <p class="modal-author">Por ${b.author}</p>
+      <p class="modal-desc">${b.descFull}</p>
+      <div class="modal-author-info">
+        <h4>Sobre el autor</h4>
+        <p>${b.authorBio}</p>
+      </div>
+      <div class="modal-pricing">
+        <p class="modal-price">${b.price}</p>
+        <div class="modal-format-info">
+          <strong>Formato:</strong> ${b.formatLabel}<br>
+          ${b.format === 'digital' ? '📥 Descarga inmediata (PDF/ePub)' : b.format === 'fisico' ? '📦 Envío en 3-7 días hábiles' : '📦 Envío físico + 📥 Descarga digital'}
+        </div>
+      </div>
+      <div class="modal-cta">
+        <button class="btn-gold" onclick="addToCart('${b.title}'); closeModal();">🛒 Añadir al carrito</button>
+        <button class="btn-outline" onclick="closeModal()">Seguir navegando</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function closeModalOnOverlay(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ─── CART ───
+function addToCart(title) {
+  showNotification(`"${title}" añadido al carrito ✓`);
+}
+
+// ─── NOTIFICATION ───
+function showNotification(msg) {
+  const n = document.getElementById('notification');
+  document.getElementById('notifMsg').textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+// ─── FORM ───
+function submitForm(e) {
+  e.preventDefault();
+  showNotification('Mensaje enviado. Te respondemos en 24h ✓');
+}
+
+// ─── NEWSLETTER ───
+function subscribeNewsletter() {
+  showNotification('¡Suscripción confirmada! Gracias por unirte ✓');
+}
+
+// ─── SCROLL OBSERVER ───
+function initScrollObserver() {
+  const items = document.querySelectorAll('.animate-on-scroll');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  items.forEach(i => obs.observe(i));
+}
+
+// ─── BACK TO TOP ───
+window.addEventListener('scroll', () => {
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+});
+
+// ─── MOBILE MENU ───
+function toggleMobileMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+
+// ─── FOOTER YEAR ───
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+// ─── INIT ───
+renderBooks(booksData);
+initScrollObserver();
+</script>
+</body>
+</html>
